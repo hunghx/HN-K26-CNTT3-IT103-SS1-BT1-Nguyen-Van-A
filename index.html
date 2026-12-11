@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jolly - Kem trộn cao cấp</title>
+    <style>
+        :root {
+            --pink: #f28bb3;
+            --pink-dark: #e66e9d;
+            --pink-soft: #fff1f6;
+            --text: #342c31;
+            --muted: #7d7378;
+            --border: #61012e;
+            --cream: #fffaf5;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--text);
+            background: #fff;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+        a { color: inherit; text-decoration: none; }
+        .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+        .topbar {
+            height: 38px;
+            background: #fff1f6;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+        .topbar-inner {
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header {
+            height: 82px;
+            background: #fff;
+            border-bottom: 1px solid #f4edf0;
+        }
+        .header-inner {
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: Georgia, serif;
+            font-size: 31px;
+            font-weight: 700;
+            color: var(--pink-dark);
+        }
+        .logo-mark {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--pink);
+            color: #fff;
+            font-size: 22px;
+        }
+        nav { display: flex; gap: 30px; font-size: 14px; font-weight: 700; }
+        nav a:hover { color: var(--pink-dark); }
+        .cart {
+            min-width: 116px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid var(--pink);
+            border-radius: 22px;
+            color: var(--pink-dark);
+        }
+        .hero {
+            min-height: 470px;
+            display: grid;
+            grid-template-columns: 52% 48%;
+            background: linear-gradient(110deg, #fff5fa 0%, #fdf2f7 72%, #fae4ef 100%);
+            overflow: hidden;
+        }
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 48px 30px 48px max(30px, calc((100vw - 1120px) / 2));
+        }
+        .eyebrow {
+            margin: 0 0 12px;
+            color: var(--pink-dark);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+        h1 {
+            max-width: 620px;
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: clamp(46px, 5.2vw, 72px);
+            line-height: 1.02;
+            letter-spacing: -2px;
+        }
+        h1 span { color: var(--pink-dark); font-style: italic; }
+        .hero-description {
+            max-width: 510px;
+            margin: 22px 0 28px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        .hero-actions { display: flex; gap: 12px; }
+        .button {
+            height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 24px;
+            border: 1px solid var(--pink-dark);
+            border-radius: 25px;
+            background: var(--pink-dark);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+        }
+        .button.secondary { background: #fff; color: var(--pink-dark); }
+        .hero-art { position: relative; display: grid; place-items: center; }
+        .hero-circle {
+            position: absolute;
+            width: 390px;
+            height: 390px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.72);
+            box-shadow: inset 0 0 0 30px rgba(242, 139, 179, 0.08);
+        }
+        .jar {
+            position: relative;
+            z-index: 2;
+            width: 220px;
+            height: 265px;
+            margin-top: 35px;
+            border-radius: 24px 24px 32px 32px;
+            background: linear-gradient(145deg, #fff 10%, #f9d8e6 58%, #efa9c5);
+            border: 8px solid #fff;
+            box-shadow: 0 24px 35px rgba(180, 88, 125, 0.18);
+        }
+        .jar::before {
+            content: "";
+            position: absolute;
+            left: -12px;
+            right: -12px;
+            top: -48px;
+            height: 58px;
+            border-radius: 12px 12px 18px 18px;
+            background: linear-gradient(90deg, #cf6d96, #f39abb, #cf6d96);
+            border: 7px solid #fff;
+        }
+        .jar-label {
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            top: 82px;
+            text-align: center;
+            color: #ba5c82;
+        }
+        .jar-label strong { display: block; font-family: Georgia, serif; font-size: 33px; }
+        .jar-label span {
+            display: block;
+            margin-top: 6px;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+        .benefits { border-bottom: 1px solid var(--border); background: #fff; }
+        .benefit-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+        .benefit {
+            min-height: 112px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 18px;
+            border-right: 1px solid var(--border);
+        }
+        .benefit:last-child { border-right: 0; }
+        .benefit-icon {
+            width: 44px;
+            height: 44px;
+            flex: 0 0 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--pink-soft);
+            color: var(--pink-dark);
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .benefit strong { display: block; margin-bottom: 3px; font-size: 13px; }
+        .benefit span { color: var(--muted); font-size: 12px; }
+        .section { padding: 76px 0; }
+        .section-heading { margin-bottom: 34px; text-align: center; }
+        .section-heading h2 {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 40px;
+        }
+        .section-heading p:last-child { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .product-card {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: #fff;
+        }
+        .product-visual {
+            height: 245px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, #fff7fa, #f9e7ef);
+        }
+        .mini-product {
+            width: 116px;
+            height: 145px;
+            display: grid;
+            place-items: center;
+            border: 7px solid #fff;
+            border-radius: 15px 15px 22px 22px;
+            background: linear-gradient(145deg, #fff, #edb1c8);
+            color: #a84f75;
+            font-family: Georgia, serif;
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 15px 25px rgba(155, 92, 117, 0.14);
+        }
+        .product-info { padding: 20px; }
+        .product-info h3 { margin: 0 0 7px; font-size: 17px; }
+        .product-info p {
+            min-height: 42px;
+            margin: 0 0 16px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+        .product-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .price { color: var(--pink-dark); font-size: 19px; font-weight: 800; }
+        .small-button {
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            border-radius: 18px;
+            padding: 0 15px;
+            background: var(--pink-soft);
+            color: var(--pink-dark);
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .partner-section { background: var(--cream); }
+        .partner-layout {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            align-items: center;
+            gap: 60px;
+        }
+        .partner-art {
+            min-height: 380px;
+            display: grid;
+            place-items: center;
+            border-radius: 24px;
+            background: linear-gradient(145deg, #ffeaf3, #f7d6e4);
+        }
+        .member-card {
+            width: 280px;
+            min-height: 200px;
+            padding: 34px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.75);
+            box-shadow: 0 24px 40px rgba(145, 79, 106, 0.15);
+            transform: rotate(-4deg);
+        }
+        .member-card .ring {
+            width: 62px;
+            height: 62px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--pink);
+            color: #fff;
+            font-family: Georgia, serif;
+            font-size: 24px;
+        }
+        .member-card strong {
+            display: block;
+            margin-top: 18px;
+            font-family: Georgia, serif;
+            font-size: 24px;
+        }
+        .member-card span { color: var(--muted); font-size: 12px; }
+        .partner-copy h2 {
+            margin: 0 0 16px;
+            font-family: Georgia, serif;
+            font-size: 42px;
+            line-height: 1.12;
+        }
+        .partner-copy > p {
+            margin: 0 0 24px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        .levels {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+        .level {
+            padding: 15px 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fff;
+            text-align: center;
+        }
+        .level strong { display: block; color: var(--pink-dark); font-size: 16px; }
+        .level span { color: var(--muted); font-size: 11px; }
+        .cta {
+            padding: 55px 0;
+            background: linear-gradient(120deg, #cf7198, #ed94b7);
+            color: #fff;
+        }
+        .cta-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        .cta h2 { margin: 0 0 6px; font-family: Georgia, serif; font-size: 34px; }
+        .cta p { margin: 0; color: #ffeaf3; }
+        .cta .button { flex: 0 0 auto; border-color: #fff; background: #fff; color: var(--pink-dark); }
+        footer {
+            padding: 28px 0;
+            background: #342c31;
+            color: #d8cfd3;
+            font-size: 12px;
+        }
+        .footer-inner { display: flex; justify-content: space-between; }
+        @media (max-width: 900px) {
+            nav { display: none; }
+            .hero { grid-template-columns: 1fr; }
+            .hero-copy { padding: 60px 20px; }
+            .hero-art { min-height: 390px; }
+            .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+            .benefit:nth-child(2) { border-right: 0; }
+            .product-grid { grid-template-columns: 1fr; }
+            .partner-layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 560px) {
+            .container { width: calc(100% - 28px); }
+            .topbar-inner span:last-child { display: none; }
+            .header, .header-inner { height: 70px; }
+            .logo { font-size: 25px; }
+            .logo-mark { width: 38px; height: 38px; }
+            .cart { min-width: 76px; }
+            h1 { font-size: 44px; }
+            .hero-actions, .cta-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .hero-circle { width: 320px; height: 320px; }
+            .benefit-grid, .levels { grid-template-columns: 1fr; }
+            .benefit { border-right: 0; border-bottom: 1px solid var(--border); }
+            .section { padding: 55px 0; }
+            .footer-inner { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <span>Miễn phí tư vấn - Giao hàng toàn quốc</span>
+            <span>Hotline: 0900 123 456</span>
+        </div>
+    </div>
+    <header class="header">
+        <div class="container header-inner">
+            <a class="logo" href="#"><span class="logo-mark">J</span>Jolly</a>
+            <nav>
+                <a href="#san-pham">Sản phẩm</a>
+                <a href="#tham-gia">Chương trình</a>
+                <a href="#uu-dai">Ưu đãi</a>
+                <a href="#lien-he">Liên hệ</a>
+            </nav>
+            <a class="cart" href="#san-pham">Giỏ hàng <span>0</span></a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Chăm da mỗi ngày</p>
+                <h1>Vẻ đẹp tự tin bắt đầu từ <span>làn da.</span></h1>
+                <p class="hero-description">
+                    Khám phá bộ mỹ phẩm chăm da được tuyển chọn, minh bạch công bố
+                    và phù hợp với quy trình skincare hàng ngày.
+                </p>
+                <div class="hero-actions">
+                    <a class="button" href="#san-pham">Mua sắm ngay</a>
+                    <a class="button secondary" href="#tham-gia">Trở thành cộng tác viên</a>
+                </div>
+            </div>
+            <div class="hero-art">
+                <div class="hero-circle"></div>
+                <div class="jar"><div class="jar-label"><strong>Jolly</strong><span>DAILY CREAM</span></div></div>
+            </div>
+        </section>
+
+        <section class="benefits">
+            <div class="container benefit-grid">
+                <div class="benefit"><div class="benefit-icon">01</div><div><strong>Chính hãng</strong><span>Tem xác thực rõ ràng</span></div></div>
+                <div class="benefit"><div class="benefit-icon">02</div><div><strong>Hỗ trợ tư vấn</strong><span>Theo quy trình sử dụng</span></div></div>
+                <div class="benefit"><div class="benefit-icon">03</div><div><strong>Giao hàng nhanh</strong><span>Toàn quốc</span></div></div>
+                <div class="benefit"><div class="benefit-icon">04</div><div><strong>Đổi trả</strong><span>Theo chính sách minh bạch</span></div></div>
+            </div>
+        </section>
+
+        <section class="section" id="san-pham">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Bộ sưu tập</p>
+                    <h2>Sản phẩm nổi bật</h2>
+                    <p>Lựa chọn phù hợp cho thói quen chăm sóc da hàng ngày</p>
+                </div>
+                <div class="product-grid">
+                    <article class="product-card">
+                        <div class="product-visual"><div class="mini-product">Jolly<br>Day</div></div>
+                        <div class="product-info">
+                            <h3>Kem dưỡng ban ngày</h3>
+                            <p>Kết cấu nhẹ, giúp da mềm mượt trong quy trình chăm sóc hàng ngày.</p>
+                            <div class="product-bottom"><span class="price">320.000đ</span><a class="small-button" href="#">Thêm vào giỏ</a></div>
+                        </div>
+                    </article>
+                    <article class="product-card">
+                        <div class="product-visual"><div class="mini-product">Jolly<br>Night</div></div>
+                        <div class="product-info">
+                            <h3>Kem dưỡng ban đêm</h3>
+                            <p>Độ dưỡng ẩm vừa phải, bổ sung vào bước cuối của quy trình buổi tối.</p>
+                            <div class="product-bottom"><span class="price">380.000đ</span><a class="small-button" href="#">Thêm vào giỏ</a></div>
+                        </div>
+                    </article>
+                    <article class="product-card" id="uu-dai">
+                        <div class="product-visual"><div class="mini-product">Jolly<br>Set</div></div>
+                        <div class="product-info">
+                            <h3>Bộ chăm sóc cơ bản</h3>
+                            <p>Bộ 3 bước sữa rửa mặt, serum và kem dưỡng cho người mới bắt đầu.</p>
+                            <div class="product-bottom"><span class="price">690.000đ</span><a class="small-button" href="#">Thêm vào giỏ</a></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section partner-section" id="tham-gia">
+            <div class="container partner-layout">
+                <div class="partner-art">
+                    <div class="member-card"><div class="ring">J</div><strong>Jolly Partner</strong><span>Thẻ cộng tác viên</span></div>
+                </div>
+                <div class="partner-copy">
+                    <p class="eyebrow">Cùng Jolly phát triển</p>
+                    <h2>Chương trình cộng tác nhiều cấp</h2>
+                    <p>Đăng ký tài khoản cộng tác viên để mua sản phẩm chính hãng, nhận ưu đãi theo doanh số và được hỗ trợ xây dựng nhóm bán hàng.</p>
+                    <div class="levels">
+                        <div class="level"><strong>Starter</strong><span>Bắt đầu</span></div>
+                        <div class="level"><strong>Premium</strong><span>Nâng cao</span></div>
+                        <div class="level"><strong>Master</strong><span>Đối tác</span></div>
+                    </div>
+                    <a class="button" href="#lien-he">Đăng ký tham gia</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta" id="lien-he">
+            <div class="container cta-inner">
+                <div><h2>Bắt đầu hành trình cùng Jolly</h2><p>Đăng ký tư vấn để nhận bảng giá và chương trình ưu đãi mới nhất.</p></div>
+                <a class="button" href="tel:0900123456">Gọi tư vấn ngay</a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container footer-inner">
+            <span>© 2026 Jolly Beauty</span>
+            <span>Thông tin này chỉ mang tính giới thiệu - Sản phẩm không thay thế thuốc.</span>
+        </div>
+    </footer>
+</body>
+</html>
